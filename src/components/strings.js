@@ -41,7 +41,7 @@ function draw(item, now, still) {
     const age = (now - s.t0) / 1000
     const many = strings.length > 1
     // the film's motion: a standing wave with a faster one running along it, swelling and easing like the music
-    const c = still ? 1.2 : t
+    const c = still ? 1.2 : t * 0.5 // pace: 1 is lively, 0.5 is calm
     const m0 = 2 + s.kind
     const swell = (many ? 0.95 : 0.8) * (0.72 + 0.28 * Math.sin(c * 0.7 + s.seed))
     let d = ""
