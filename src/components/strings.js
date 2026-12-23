@@ -43,7 +43,7 @@ function draw(item, now, still) {
     // the film's motion: a standing wave with a faster one running along it, swelling and easing like the music
     const c = still ? 1.2 : t * 0.5 // pace: 1 is lively, 0.5 is calm
     const m0 = (many ? 4 : 2) + s.kind // more waves along the bundle on the home page
-    const swell = (many ? 0.95 : 0.8) * (0.72 + 0.28 * Math.sin(c * 0.7 + s.seed))
+    const swell = (many ? 0.62 : 0.5) * (0.72 + 0.28 * Math.sin(c * 0.7 + s.seed))
     let d = ""
     for (let k = 0; k <= n; k++) {
       const x = k / n
