@@ -30,7 +30,7 @@ function Header() {
       <Toolbar disableGutters>
               <div className="logo" style={{display: { xs: 'flex', md: 'none' }}}>
                   <Link to="/">
-                    <svg style={{ width: '150px', height: 'auto' }} fill="none" stroke-linecap="square" stroke-miterlimit="10" version="1.1" viewBox="0 0 450.16 65.761">
+                    <svg style={{ width: '200px', height: 'auto' }} fill="none" stroke-linecap="square" stroke-miterlimit="10" version="1.1" viewBox="0 0 450.16 65.761">
                     <clipPath id="g3113e51cc63_0_8.0">
                       <path d="m0 0h960v540h-960z"/>
                     </clipPath>
