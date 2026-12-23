@@ -2,6 +2,7 @@ import * as React from "react"
 import { graphql } from "gatsby"
 import {Container, createTheme} from "@mui/material";
 import Header from "../components/Header";
+import { attachStrings } from "../components/strings";
 import {ThemeProvider} from "@mui/material/styles";
 import "./Main.css"
 
@@ -13,7 +14,7 @@ const theme = createTheme({
     MuiToolbar: {
       styleOverrides: {
         root: {
-          backgroundColor: "#f7f7f7 !important",
+          backgroundColor: "transparent !important",
         },
 
       },
@@ -21,7 +22,9 @@ const theme = createTheme({
     MuiButton: {
      styleOverrides: {
          text: {
-             color: "#267896 !important",
+             color: "#1f6883 !important",
+             textTransform: "none",
+             fontSize: "1.05rem",
          }
      }
     }
@@ -31,18 +34,24 @@ const theme = createTheme({
 export default function PageTemplate({
   data, // this prop will be injected by the GraphQL query below.
 }) {
+  const content = React.useRef(null)
   const { markdownRemark } = data // data.markdownRemark holds your post data
       const { frontmatter, html } = markdownRemark
+  React.useEffect(() => attachStrings(content.current), [html])
   return (
     <div>
+      <div className="glow" aria-hidden="true"><i /><i /><i /><i /></div>
       <ThemeProvider theme={theme}>
-          <Container maxWidth={"xl"}>
+          <div className="site-head">
+            <Container maxWidth={"lg"}>
               <Header />
-          </Container>
+            </Container>
+          </div>
       </ThemeProvider>
-      <Container maxWidth={"xl"}>
-        <h1>{frontmatter.title}</h1>
+      <Container maxWidth={"lg"} component="main" className="page">
+        {frontmatter.title && <h1>{frontmatter.title}</h1>}
         <div
+          ref={content}
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </Container>

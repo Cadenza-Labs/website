@@ -3,6 +3,11 @@ slug: "/about"
 title: ""
 ---
 
+<section class="cadenza">
+<p class="cadenza-word"><dfn>cadenza</dfn></p>
+<p>Historically part improvised, part structured: <br>a passage where a single player or a small group <br>carries the whole music, <br>before it culminates in a grand finale.</p>
+</section>
+
 # Team
 
 <div class="card-grid team-grid">

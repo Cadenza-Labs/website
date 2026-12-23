@@ -26,7 +26,7 @@ function Header() {
   };
 
   return (
-    <AppBar position="static" elevation={0}>
+    <AppBar position="static" elevation={0} color="transparent">
       <Toolbar disableGutters>
               <div className="logo" style={{display: { xs: 'flex', md: 'none' }}}>
                   <Link to="/">
@@ -56,11 +56,11 @@ function Header() {
           <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
             <IconButton
               size="large"
-              aria-label="account of current user"
+              aria-label="Menu"
               aria-controls="menu-appbar"
               aria-haspopup="true"
               onClick={handleOpenNavMenu}
-              color="inherit"
+              sx={{ color: "#1f6883" }}
             >
               <MenuIcon />
             </IconButton>
