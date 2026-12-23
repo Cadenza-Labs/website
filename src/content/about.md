@@ -5,7 +5,7 @@ title: ""
 
 <section class="cadenza">
 <p class="cadenza-word"><dfn>cadenza</dfn></p>
-<p>The orchestra falls silent. <br>A single player, or a small group, carries the music alone, <br>part improvised, part structured, <br>until the grand finale.</p>
+<p>Historically part improvised, part structured: <br>a passage where a single player or a small group <br>carries the whole music, <br>before it culminates in a grand finale.</p>
 </section>
 
 # Team
