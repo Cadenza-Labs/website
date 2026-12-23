@@ -3,7 +3,7 @@
 const MODES = 7
 const NS = "http://www.w3.org/2000/svg"
 
-function makeString(host, { lines = 1, className = "" } = {}) {
+function makeString(host, { lines = 1, className = "", short = false } = {}) {
   const svg = document.createElementNS(NS, "svg")
   svg.setAttribute("class", `string ${className}`)
   svg.setAttribute("aria-hidden", "true")
@@ -12,6 +12,7 @@ function makeString(host, { lines = 1, className = "" } = {}) {
   return {
     svg,
     visible: false,
+    short, // shorter waves
     w: 0,
     h: 0,
     strings: paths.map((path, i) => ({
@@ -42,7 +43,7 @@ function draw(item, now, still) {
     const many = strings.length > 1
     // the film's motion: a standing wave with a faster one running along it, swelling and easing like the music
     const c = still ? 1.2 : t * 0.5 // pace: 1 is lively, 0.5 is calm
-    const m0 = (many ? 4 : 2) + s.kind // more waves along the bundle on the home page
+    const m0 = (item.short && w > 240 ? 4 : 2) + s.kind // a narrow string has no room for more waves
     const swell = (many ? 0.62 : 0.5) * (0.72 + 0.28 * Math.sin(c * 0.7 + s.seed))
     let d = ""
     for (let k = 0; k <= n; k++) {
@@ -65,9 +66,10 @@ function draw(item, now, still) {
 export function attachStrings(root) {
   const items = []
   const add = (host, options) => host && items.push(makeString(host, options))
-  add(root.querySelector("p.lead"), { lines: 6, className: "bundle" })
-  add(root.querySelector(".cadenza"), { className: "solo" })
-  root.querySelectorAll(".person-head, .three > .card").forEach((el) => add(el))
+  add(root.querySelector("p.lead"), { lines: 6, className: "bundle", short: true })
+  add(root.querySelector(".cadenza"), { className: "solo", short: true })
+  root.querySelectorAll(".person-head").forEach((el) => add(el, { short: true }))
+  root.querySelectorAll(".three > .card").forEach((el) => add(el))
   root.querySelectorAll(".pillars-grid > .card, .paper-card, .card-grid:not(.three):not(.team-grid):not(.small):not(.pillars-grid) > .card")
     .forEach((el) => add(el, { className: "rule" }))
 
