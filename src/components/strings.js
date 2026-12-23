@@ -37,16 +37,13 @@ function draw(item, now, still) {
   if (!w) return
   const n = Math.max(24, Math.min(140, Math.round(w / 9)))
   const t = now / 1000
-  strings.forEach((s, i) => {
+  strings.forEach((s) => {
     const age = (now - s.t0) / 1000
     const many = strings.length > 1
     // the film's motion: a standing wave with a faster one running along it, swelling and easing like the music
     const c = still ? 1.2 : t * 0.5 // pace: 1 is lively, 0.5 is calm
-    const m0 = (many ? 4 : 2) + s.kind // more waves along the six strings on the home page
+    const m0 = (many ? 4 : 2) + s.kind // more waves along the bundle on the home page
     const swell = (many ? 0.95 : 0.8) * (0.72 + 0.28 * Math.sin(c * 0.7 + s.seed))
-    // several strings lie side by side, as on a guitar; a single one uses the whole height
-    const middle = (h * (i + 0.5)) / strings.length
-    const reach = many ? (h / strings.length) * 0.62 : h / 2 - 2
     let d = ""
     for (let k = 0; k <= n; k++) {
       const x = k / n
@@ -59,7 +56,7 @@ function draw(item, now, still) {
         if (a) y += a * Math.sin(m * Math.PI * x) * Math.cos(age * (5 + m * 4.2)) * Math.exp(-age * (0.9 + m * 0.35)) * 0.6
       }
       y = Math.tanh(y) // rounds off the peaks so they stay inside
-      d += `${k ? "L" : "M"}${(x * w).toFixed(1)} ${(middle + y * reach).toFixed(1)}`
+      d += `${k ? "L" : "M"}${(x * w).toFixed(1)} ${(h / 2 + y * (h / 2 - 2)).toFixed(1)}`
     }
     s.path.setAttribute("d", d)
   })
@@ -113,7 +110,7 @@ export function attachStrings(root) {
         const x = (e.clientX - r.left) / r.width
         if (x < 0 || x > 1) return
         item.strings.forEach((s, i) => {
-          const y = r.top + (r.height * (i + 0.5)) / item.strings.length
+          const y = r.top + r.height * (item.strings.length > 1 ? 0.3 + (0.4 * i) / (item.strings.length - 1) : 0.5)
           if ((last.y - y) * (e.clientY - y) <= 0 && last.y !== e.clientY) {
             const speed = Math.min(1, Math.abs(e.clientY - last.y) / 28 + 0.35)
             pluck(s, Math.max(0.05, Math.min(0.95, x)), Math.sign(e.clientY - last.y) * speed, now)
