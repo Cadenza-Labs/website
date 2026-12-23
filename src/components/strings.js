@@ -16,6 +16,7 @@ function makeString(host, { lines = 1, className = "" } = {}) {
     h: 0,
     strings: paths.map((path, i) => ({
       path,
+      kind: lines > 1 ? i % 4 : Math.floor(Math.random() * 4), // which wave it carries
       seed: i * 1.7 + Math.random() * 6,
       amp: new Array(MODES).fill(0), // how strongly each overtone rings
       t0: 0,
@@ -36,20 +37,25 @@ function draw(item, now, still) {
   if (!w) return
   const n = Math.max(24, Math.min(140, Math.round(w / 9)))
   const t = now / 1000
-  strings.forEach((s, i) => {
+  strings.forEach((s) => {
     const age = (now - s.t0) / 1000
     const many = strings.length > 1
+    // the film's motion: a standing wave with a faster one running along it, swelling and easing like the music
+    const c = still ? 1.2 : t
+    const m0 = 2 + s.kind
+    const swell = (many ? 0.95 : 0.8) * (0.72 + 0.28 * Math.sin(c * 0.7 + s.seed))
     let d = ""
     for (let k = 0; k <= n; k++) {
       const x = k / n
-      const calm = still ? s.seed : t * 0.55 + s.seed
-      let y = Math.sin(Math.PI * (2 + (i % 4)) * x) * Math.sin(calm) * (many ? 0.34 : 0.13)
-      y += Math.sin(Math.PI * (3 + (i % 3)) * x) * Math.sin(calm * 1.37 + i) * (many ? 0.22 : 0.07)
+      let y = swell * Math.sin(Math.PI * x) ** 0.5 * (
+        Math.sin(Math.PI * m0 * x) * Math.sin(c * (2.1 + s.kind * 0.27) + s.seed) +
+        0.55 * Math.sin(Math.PI * (m0 + 3) * x - c * 0.9) * Math.sin(c * (3.3 + s.kind * 0.33) + s.seed * 2)
+      )
       for (let m = 1; m <= MODES; m++) {
         const a = s.amp[m - 1]
         if (a) y += a * Math.sin(m * Math.PI * x) * Math.cos(age * (5 + m * 4.2)) * Math.exp(-age * (0.9 + m * 0.35)) * 0.6
       }
-      y = Math.max(-1, Math.min(1, y))
+      y = Math.tanh(y) // rounds off the peaks so they stay inside
       d += `${k ? "L" : "M"}${(x * w).toFixed(1)} ${(h / 2 + y * (h / 2 - 2)).toFixed(1)}`
     }
     s.path.setAttribute("d", d)
