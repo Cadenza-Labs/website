@@ -19,9 +19,9 @@ Beyond improving understanding of model behavior, we aim to provide tools and ev
 
 For example, if a frontier company maintains that black-box monitoring suffices for a particular use case while an evaluator argues that white-box access is needed, evidence on how well dishonesty detectors perform at each access level can help settle the question.
 
-## Our Four Strings
+## Our Four Pillars
 
-Like a violin, our work has four strings. In order of priority:
+We see our work divided into four pillars in pursuit of these goals, in order of priority:
 
 <div class="card-grid pillars-grid">
 <article class="card"><div class="badges"><span class="badge">P1</span></div><h3>Evidence for effective dishonesty detection methods</h3><p>We provide strong evidence for effective dishonesty detection methods. This includes providing tools and benchmarks to evaluate the effectiveness of dishonesty detection methods in different use cases, creating and improving such methods, and advocacy for training schemes that make frontier models amenable to them (for example, models with legible CoTs may be more amenable to being monitored by CoT monitors; models trained against dishonesty detection probes might not be amenable to such methods in deployment). Such evidence can further be leveraged by regulators and evaluators to obtain the necessary access levels.</p></article>
