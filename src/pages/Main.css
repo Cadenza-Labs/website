@@ -14,7 +14,7 @@
 
 * { font-family: "Merriweather", serif; }
 
-html { background: var(--deep); }
+html { background: var(--deep); overflow-x: clip; }
 
 body {
   margin: 0;
@@ -120,6 +120,14 @@ p.lead { position: relative; max-width: none; font-size: clamp(1.15rem, 2vw, 1.4
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .compare-label { display: block; font-size: 0.92rem; font-style: italic; margin-bottom: 0.4rem; }
 
+/* what a cadenza is: the film's first slide, on black, with one string playing alone */
+.cadenza { position: relative; margin: calc(-1 * clamp(2.5rem, 6vw, 5rem)) 0 clamp(2rem, 5vw, 4rem); padding: clamp(3.5rem, 9vw, 7rem) 0 13rem; }
+.cadenza::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(#000 62%, transparent); }
+.cadenza-word { margin: 0 0 1.4rem; line-height: 1.1; }
+.cadenza dfn { font-size: clamp(3.2rem, 9vw, 6.4rem); color: #fff; }
+.cadenza p:not(.cadenza-word) { font-size: clamp(1.1rem, 2.1vw, 1.5rem); line-height: 1.75; color: #fff; }
+.string.solo { position: absolute; left: 0; bottom: 3.5rem; width: 100%; height: 6rem; }
+
 /* people: name, string, role */
 .team-grid { gap: 5rem; }
 .person-head { display: flex; align-items: center; gap: 1.8rem; margin-bottom: 0.9rem; min-height: 5rem; }
@@ -151,6 +159,8 @@ p.lead { position: relative; max-width: none; font-size: clamp(1.15rem, 2vw, 1.4
   body { font-size: 16px; }
   h2 { margin-top: 4.5rem; }
   p.lead { padding-bottom: 12rem; }
+  .cadenza { padding-bottom: 10rem; }
+  .cadenza p:not(.cadenza-word) br { display: none; }
   .string.bundle { height: 9rem; }
   .person-head { flex-wrap: wrap; gap: 0 1.2rem; }
   .person-head .role { order: 3; flex-basis: 100%; }

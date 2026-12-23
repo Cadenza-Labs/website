@@ -60,6 +60,7 @@ export function attachStrings(root) {
   const items = []
   const add = (host, options) => host && items.push(makeString(host, options))
   add(root.querySelector("p.lead"), { lines: 6, className: "bundle" })
+  add(root.querySelector(".cadenza"), { className: "solo" })
   root.querySelectorAll(".person-head, .three > .card").forEach((el) => add(el))
   root.querySelectorAll(".pillars-grid > .card, .paper-card, .card-grid:not(.three):not(.team-grid):not(.small):not(.pillars-grid) > .card")
     .forEach((el) => add(el, { className: "rule" }))
