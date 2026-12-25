@@ -126,6 +126,12 @@ p.lead { position: relative; max-width: none; font-size: clamp(1.15rem, 2vw, 1.4
 .cadenza dfn { font-size: clamp(3.2rem, 9vw, 6.4rem); color: #fff; }
 .cadenza p:not(.cadenza-word) { font-size: clamp(1.1rem, 2.1vw, 1.5rem); line-height: 1.75; color: #fff; }
 .string.solo { position: absolute; left: 0; bottom: 2.5rem; width: 100%; height: 6rem; }
+/* the smaller version on the About page */
+.cadenza.small { padding: clamp(2rem, 4vw, 3rem) 0 6.5rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.cadenza.small .cadenza-word { margin-bottom: 0.8rem; }
+.cadenza.small dfn { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.cadenza.small p:not(.cadenza-word) { font-size: clamp(0.95rem, 1.4vw, 1.1rem); line-height: 1.7; color: rgba(255,255,255,0.85); }
+.cadenza.small .string.solo { height: 4rem; bottom: 1.2rem; }
 
 /* people: name, string, role */
 .team-grid { gap: 5rem; }
