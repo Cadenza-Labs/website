@@ -3,8 +3,8 @@
  */
 module.exports = {
   siteMetadata: {
-    title: `notodai`,
-    siteUrl: `https://www.yourdomain.tld`
+    title: `Cadenza Labs`,
+    siteUrl: `https://cadenzalabs.org`
   },
   plugins: ["gatsby-plugin-image", {
     resolve: 'gatsby-plugin-manifest',

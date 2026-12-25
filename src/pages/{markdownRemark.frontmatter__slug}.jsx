@@ -59,6 +59,37 @@ export default function PageTemplate({
   )
 }
 
+const SITE = "https://cadenzalabs.org"
+const DESCRIPTION =
+  "Cadenza Labs is an independent non-profit AI safety research organization building and benchmarking lie detectors for large language models."
+
+export const Head = ({ data, location }) => {
+  const { title, slug } = data.markdownRemark.frontmatter
+  const name = slug === "/about" ? "About" : title
+  const pageTitle = name ? `${name} | Cadenza Labs` : "Cadenza Labs | Building Robust Lie Detectors"
+  const url = SITE + (location?.pathname || "/")
+  const image = `${SITE}/icons/icon-512x512.png`
+  return (
+    <>
+      <html lang="en" />
+      <title>{pageTitle}</title>
+      <meta name="description" content={DESCRIPTION} />
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Cadenza Labs" />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={DESCRIPTION} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={image} />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:site" content="@cadenza_labs" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={DESCRIPTION} />
+      <meta name="twitter:image" content={image} />
+    </>
+  )
+}
+
 export const pageQuery = graphql`
   query($id: String!) {
     markdownRemark(id: { eq: $id }) {
