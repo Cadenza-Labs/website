@@ -45,7 +45,7 @@ Research you might contribute to:
 
 You may also:
 
-- Mentor junior researchers through programmes such as Pivotal and SPAR.
+- Mentor junior researchers, for example through SPAR.
 - Develop technical evidence and demonstrations of AI misbehaviour to inform policymakers, scientific advisory panels and journalists.
 - Help shape future research directions and contribute to technical sections of grant proposals.
 
@@ -75,7 +75,7 @@ You may also:
 - Previous technical AI safety research experience.
 - Experience with LLM evaluations, white-box methods (e.g. probes) and black-box methods (e.g. CoT monitors or LLM-as-a-judge) for studying behaviour, or with deception detection.
 - Experience with multi-agent environments, open-weight LLMs, fine-tuning or reinforcement learning.
-- Research experience through programmes such as MATS, Pivotal or SPAR, or equivalent independent research or relevant industry experience.
+- Research experience through programmes such as MATS or SPAR, or equivalent independent research or relevant industry experience.
 - A Master's degree in AI, computer science or a related field.
 
 You don't need a PhD or a specific academic background. Please apply with **research outputs you're proud of**: papers, technical blog posts or open-source projects.
@@ -98,4 +98,4 @@ Please apply as soon as possible. We review applications on a rolling basis.
 
 ## Other ways to get involved
 
-We also mentor researchers through programmes such as [MATS](https://www.matsprogram.org/stream/laurito-13), Pivotal and SPAR. If you'd like to collaborate in another way, [get in touch](/contact).
+We also mentor researchers through programmes such as [MATS](https://www.matsprogram.org/stream/laurito-13) and SPAR. If you'd like to collaborate in another way, [get in touch](/contact).
